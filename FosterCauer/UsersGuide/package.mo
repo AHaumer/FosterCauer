@@ -32,6 +32,9 @@ As an example from power electronics the path of heat tranport junction - case -
 Thermal capacitors store energy due to the change of absolute temperature of a mass. 
 There is no thermal component that stores energy due to the change of temperature difference between two points.
 Therefore, only Cauer models can be implemented in the thermal domain.<br>
+For comparison, there is a <strong>FICTIONAL</strong> <a href=\"modelica://FosterCauer.Components.Thermal.Foster\">Foster model</a>, 
+based on a <strong>FICTIONAL</strong> <a href=\"modelica://FosterCauer.Components.ThermalCapacitor\">thermal capacitor</a>
+Note that a thermal capacitor dependent on derivative of temperature difference is not existent in reality!<br>
 The sum of the resistors is the same in both equivalent representations, but the single resistors are different.
 </p>
 <h4>Transformation Foster to Cauer parameters</h4>

@@ -2,7 +2,9 @@ within ;
 package FosterCauer "Demo of Foster and Cauer models"
   import Modelica.Units.SI;
 
-  annotation (uses(Modelica(version="4.1.0")), Documentation(info="<html>
+  annotation (version="1.1.0",
+    versionDate="2026-12-01",
+    uses(Modelica(version="4.1.0")), Documentation(info="<html>
 <p>
 This is a demonstration of Foster and Cauer models in the electrical and the thermal domain.
 </p>

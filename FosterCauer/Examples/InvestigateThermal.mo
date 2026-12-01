@@ -40,7 +40,7 @@ model InvestigateThermal
     T0=fill(Tamb, N))
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
   Modelica.Thermal.HeatTransfer.Celsius.TemperatureSensor temperatureSensor annotation(
-    Placement(transformation(origin={-20,-20},    extent = {{-10, -10}, {10, 10}}, rotation = 270)));
+    Placement(transformation(origin={-20,20},     extent={{10,-10},{-10,10}},      rotation = 270)));
 initial equation
   (Rc, Cc)=fosterToCauer(Rf, Cf);
 equation
@@ -49,7 +49,7 @@ equation
   connect(cauer.port_b, fixedTemperature.port)
     annotation (Line(points={{10,0},{30,0}}, color={191,0,0}));
   connect(fixedHeatFlow.port, temperatureSensor.port) annotation(
-    Line(points={{-30,0},{-20,0},{-20,-10}},
+    Line(points={{-30,0},{-20,0},{-20,10}},
                                         color = {191, 0, 0}));
   annotation (experiment(StartTime = 0, StopTime = 60, Interval = 0.01, Tolerance = 1e-06),
     Icon(coordinateSystem(preserveAspectRatio=false)),
