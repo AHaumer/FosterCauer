@@ -60,10 +60,11 @@ This example is derived from the <a href=\"modelica://FosterCauer.Examples.Therm
 to investigate the influences of:
 </p>
 <ul>
-<li>the number of Foster/Cauer elements</li>
-<li>the allocation of the total resistance to the single Foster resistances</li>
-<li>the time constants</li>
-<li>the temperature dependency of the loss power.</li>
+<li>the number of Foster/Cauer elements <code>N</code></li>
+<li>the allocation of the total resistance to the single Foster resistances <code>Rf[N]</code></li>
+<li>the time constants <code>Tau[N]</code></li>
+<li>the temperature dependency of the loss power <code>alpha</code> and <code>beta</code></li>
+<li>the actual loss power <code>Pact</code></li>
 </ul>
 <p>
 The temperature dependency of the loss power is modeled like a resistance with quadratic temperature dependency: 
