@@ -1,9 +1,9 @@
 within FosterCauer.Components.Electrical;
-model SingleFoster
+model SingleFoster "Single Foster element"
   extends Modelica.Electrical.Analog.Interfaces.FourPin;
-  parameter SI.Resistance Rf;
-  parameter SI.Capacitance Cf;
-  output SI.Voltage vC(start=0, fixed=true)=capacitor.v;
+  parameter SI.Resistance Rf "Foster resistance";
+  parameter SI.Capacitance Cf "Foster capacitance";
+  output SI.Voltage vC(start=0, fixed=true)=capacitor.v "Capacitor voltage";
   Modelica.Electrical.Analog.Basic.Resistor resistor(R=Rf)
     annotation (Placement(transformation(extent={{-10,70},{10,90}})));
   Modelica.Electrical.Analog.Basic.Capacitor capacitor(C=Cf)
@@ -47,5 +47,11 @@ equation
         Line(points={{-30,60},{-40,60},{-40,0},{-10,0}}, color={28,108,200}),
         Line(points={{30,60},{40,60},{40,0},{10,0}}, color={28,108,200}),
         Line(points={{-40,30},{-100,30}}, color={28,108,200}),
-        Line(points={{100,30},{40,30}}, color={28,108,200})}));
+        Line(points={{100,30},{40,30}}, color={28,108,200})}), Documentation(
+        info="<html>
+<p>
+This is a single Foster element with a series resistor in parallel to a capacitor.<p>
+Initialization can be done by the alias variable <code>vC</code> (capacitor voltage).
+</p>
+</html>"));
 end SingleFoster;

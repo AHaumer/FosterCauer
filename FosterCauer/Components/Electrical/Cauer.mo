@@ -1,10 +1,10 @@
 within FosterCauer.Components.Electrical;
-model Cauer
+model Cauer "Series connected single Cauer elements"
   extends Modelica.Electrical.Analog.Interfaces.FourPin;
   parameter Integer N(final min=2)=2 "Degree of network";
-  parameter SI.Resistance Rc[N];
-  parameter SI.Capacitance Cc[N];
-  output SI.Voltage vC[N]=singleCauer.vC;
+  parameter SI.Resistance Rc[N] "Cauer resistances";
+  parameter SI.Capacitance Cc[N] "Cauer capacitances";
+  output SI.Voltage vC[N]=singleCauer.vC "Capacitor voltages";
   parameter SI.Voltage vC0[N] "Initial capacitor voltages"
     annotation(Dialog(group="Initialization"));
   parameter Boolean fixed[N]=fill(true, N)
@@ -47,5 +47,10 @@ equation
           textColor={28,108,200},
           textString="%name"),
         Line(points={{-50,50},{-100,50}}, color={28,108,200},
-          pattern=LinePattern.Dash)}));
+          pattern=LinePattern.Dash)}), Documentation(info="<html>
+<p>
+This is a series connection of <code>N</code> <a href=\"modelica://FosterCauer.Components.Electrical.SingleCauer\">single Cauer elements</a>.
+Initialization can be done by the parameter <code>vC0[N]</code> (capacitor voltages).
+</p>
+</html>"));
 end Cauer;

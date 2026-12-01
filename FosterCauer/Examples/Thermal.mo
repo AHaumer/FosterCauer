@@ -2,11 +2,11 @@ within FosterCauer.Examples;
 model Thermal
   extends Modelica.Icons.Example;
   import FosterCauer.Functions.fosterToCauer;
-  parameter SI.Power P=100;
-  parameter SI.Temperature T=293.15;
-  parameter SI.TemperatureDifference dT=100;
-  parameter SI.ThermalResistance R=dT/P;
-  parameter Integer N(final min=2)=2;
+  parameter SI.Power P=100 "Stimulating heat flow";
+  parameter SI.Temperature T=293.15 "Ambient temperature";
+  parameter SI.TemperatureDifference dT=100 "Temperature rise";
+  parameter SI.ThermalResistance R=dT/P "Total thermal resistance";
+  parameter Integer N(final min=2)=2 "Number of Foster/Cauer elements";
   parameter SI.ThermalResistance Rf[N]={0.8, 0.2}*R
     "Foster-Resistances [Ohm or K/W]";
   parameter SI.Time Tau[N]={0.1, 10.}

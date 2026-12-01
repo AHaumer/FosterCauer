@@ -1,9 +1,9 @@
 within FosterCauer.Components.Electrical;
-model SingleCauer
+model SingleCauer "Single Cauer element"
   extends Modelica.Electrical.Analog.Interfaces.FourPin;
-  parameter SI.Resistance Rc;
-  parameter SI.Capacitance Cc;
-  output SI.Voltage vC(start=0, fixed=true)=capacitor.v;
+  parameter SI.Resistance Rc "Cauer resistance";
+  parameter SI.Capacitance Cc "Cauer capacitance";
+  output SI.Voltage vC(start=0, fixed=true)=capacitor.v "Capacitor voltage";
   Modelica.Electrical.Analog.Basic.Resistor resistor(R=Rc)
     annotation (Placement(transformation(extent={{0,20},{20,40}})));
   Modelica.Electrical.Analog.Basic.Capacitor capacitor(C=Cc)
@@ -43,5 +43,11 @@ equation
           extent={{-140,150},{140,120}},
           textColor={28,108,200},
           textString="%name"),
-        Line(points={{-50,50},{-100,50}}, color={28,108,200})}));
+        Line(points={{-50,50},{-100,50}}, color={28,108,200})}), Documentation(
+        info="<html>
+<p>
+This is a single Cauer element with a series resistor and a capacitor at the input connected to the common.<p>
+Initialization can be done by the alias variable <code>vC</code> (capacitor voltage).
+</p>
+</html>"));
 end SingleCauer;

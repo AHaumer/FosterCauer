@@ -12,13 +12,19 @@ model InvestigateThermal
   parameter SI.Power Pact=100 "Actual power at Tref";
   parameter SI.Temperature Tamb=293.15 "Actual ambient temperature";
   parameter SI.ThermalResistance R=(Tnom - Tref)/Pnom "Total thermal resistance";
-  parameter Integer N(final min=2)=2;
-  parameter SI.ThermalResistance Rf[N]={0.8, 0.2}*R;
-  parameter SI.Time Tau[N]={0.1, 10.} "Time constants";
-  parameter SI.HeatCapacity Cf[N]=Tau./Rf;
-  parameter SI.ThermalResistance Rc[N](each fixed=false);
-  parameter SI.HeatCapacity Cc[N](each fixed=false);
-  output SI.Temperature T[N]=cauer.T;
+  parameter Integer N(final min=2)=2 "Number of Foster/Cauer elements";
+  parameter SI.ThermalResistance Rf[N]={0.8, 0.2}*R
+    "Foster-Resistances [Ohm or K/W]";
+  parameter SI.Time Tau[N]={0.1, 10.}
+    "Time constants";
+  parameter SI.HeatCapacity Cf[N]=Tau./Rf
+    "Foster-Capacitances [F or J/K]";
+  parameter SI.ThermalResistance Rc[N](each fixed=false)
+    "Cauer-Resistances [Ohm or K/W]";
+  parameter SI.HeatCapacity Cc[N](each fixed=false)
+    "Cauer-Capacitances [F or J/K]";
+  output SI.Temperature T[N]=cauer.T
+    "Temperatures of heat capacitors";
   Components.FixedHeatFlow fixedHeatFlow(
     Q_flow=Pact,
     T_ref=Tref,

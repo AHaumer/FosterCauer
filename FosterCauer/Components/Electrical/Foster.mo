@@ -1,10 +1,10 @@
 within FosterCauer.Components.Electrical;
-model Foster
+model Foster "Series connected single Foster elements"
   extends Modelica.Electrical.Analog.Interfaces.FourPin;
   parameter Integer N(final min=2)=2 "Degree of network";
-  parameter SI.Resistance Rf[N];
-  parameter SI.Capacitance Cf[N];
-  output SI.Voltage vC[N]=singleFoster.vC;
+  parameter SI.Resistance Rf[N] "Foster resistances";
+  parameter SI.Capacitance Cf[N] "Foster capacitances";
+  output SI.Voltage vC[N]=singleFoster.vC "Capacitor voltages";
   parameter SI.Voltage vC0[N]=zeros(N) "Initial capacitor voltages"
     annotation(Dialog(group="Initialization"));
   parameter Boolean fixed[N]=fill(true, N)
@@ -55,5 +55,10 @@ equation
         Line(points={{-40,30},{-100,30}}, color={28,108,200},
           pattern=LinePattern.Dash),
         Line(points={{100,30},{40,30}}, color={28,108,200},
-          pattern=LinePattern.Dash)}));
+          pattern=LinePattern.Dash)}), Documentation(info="<html>
+<p>
+This is a series connection of <code>N</code> <a href=\"modelica://FosterCauer.Components.Electrical.SingleFoster\">single Foster elements</a>.
+Initialization can be done by the parameter <code>vC0[N]</code> (capacitor voltages).
+</p>
+</html>"));
 end Foster;

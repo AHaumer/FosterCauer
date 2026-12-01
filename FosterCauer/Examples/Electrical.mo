@@ -2,11 +2,11 @@ within FosterCauer.Examples;
 model Electrical
   extends Modelica.Icons.Example;
   import FosterCauer.Functions.fosterToCauer;
-  parameter SI.Current I=100;
-  parameter SI.Voltage V=20;
-  parameter SI.Voltage dV=100;
-  parameter SI.Resistance R=dV/I;
-  parameter Integer N(final min=2)=2;
+  parameter SI.Current I=100 "Stimulating current";
+  parameter SI.Voltage V=20 "Ambient voltage";
+  parameter SI.Voltage dV=100 "Voltage drop";
+  parameter SI.Resistance R=dV/I "Total resistance";
+  parameter Integer N(final min=2)=2 "Number of Foster/Cauer elements";
   parameter SI.Resistance Rf[N]={0.8, 0.2}*R "Foster-Resistances [Ohm or K/W]";
   parameter SI.Time Tau[N]={0.1, 10.} "Time constants";
   parameter SI.Capacitance Cf[N]=Tau./Rf "Foster-Capacitances [F or J/K]";

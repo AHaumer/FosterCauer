@@ -1,11 +1,11 @@
 within FosterCauer.Components.Thermal;
-model Cauer
+model Cauer "Series connected single Cauer elements"
   extends FosterCauer.BaseComponents.BaseElement1D;
   parameter Integer N(final min=2)=2 "Degree of network";
-  parameter SI.ThermalResistance Rc[N];
-  parameter SI.HeatCapacity Cc[N];
-  output SI.Temperature T[N]=singleCauer.T;
-  parameter SI.Temperature T0[N]=fill(293.15, N) "Initial capacitor voltages"
+  parameter SI.ThermalResistance Rc[N] "Cauer resistances";
+  parameter SI.HeatCapacity Cc[N] "Cauer capacitances";
+  output SI.Temperature T[N]=singleCauer.T "Temperatures of heat capacitors";
+  parameter SI.Temperature T0[N]=fill(293.15, N) "Initial temperatures"
     annotation(Dialog(group="Initialization"));
   parameter Boolean fixed[N]=fill(true, N)
     annotation(Dialog(group="Initialization"));
@@ -48,5 +48,11 @@ equation
           extent={{-140,140},{140,110}},
           textColor={28,108,200},
           textString="%name")}),                                 Diagram(
-        coordinateSystem(preserveAspectRatio=false)));
+        coordinateSystem(preserveAspectRatio=false)),
+    Documentation(info="<html>
+<p>
+This is a series connection of <code>N</code> <a href=\"modelica://FosterCauer.Components.Thermal.SingleCauer\">single Cauer elements</a>.
+Initialization can be done by the parameter <code>T0[N]</code> (capacitor temperatures).
+</p>
+</html>"));
 end Cauer;

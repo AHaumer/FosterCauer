@@ -1,9 +1,10 @@
 within FosterCauer.Components.Thermal;
-model SingleCauer
+model SingleCauer "Single Cauer element"
   extends FosterCauer.BaseComponents.BaseElement1D;
   parameter SI.ThermalResistance Rc;
   parameter SI.HeatCapacity Cc;
-  output SI.Temperature T(start=293.15, fixed=true)=heatCapacitor.T;
+  output SI.Temperature T(start=293.15, fixed=true)=heatCapacitor.T
+    "Temperature of hat capacitor";
   Modelica.Thermal.HeatTransfer.Components.HeatCapacitor heatCapacitor(C=Cc)
     annotation (Placement(transformation(extent={{-30,-20},{-10,-40}})));
   Modelica.Thermal.HeatTransfer.Components.ThermalResistor thermalResistor(R=Rc)
@@ -39,5 +40,11 @@ equation
           extent={{-140,140},{140,110}},
           textColor={28,108,200},
           textString="%name")}),                                 Diagram(
-        coordinateSystem(preserveAspectRatio=false)));
+        coordinateSystem(preserveAspectRatio=false)),
+    Documentation(info="<html>
+<p>
+This is a single Cauer element with a series resistor and a heat capacitor at the input.<p>
+Initialization can be done by the alias variable <code>T</code> (capacitor temperature).
+</p>
+</html>"));
 end SingleCauer;
