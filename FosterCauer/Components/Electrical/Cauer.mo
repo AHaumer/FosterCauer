@@ -46,11 +46,6 @@ equation
                                           color={28,108,200},
           pattern=LinePattern.Dash),
         Text(
-          extent={{6,-100},{166,-130}},
-          textColor={28,108,200},
-          textString="N=%N"),
-        Line(points={{-4,-160},{176,-160}}, color={28,108,200}),
-        Text(
           extent={{-40,-40},{100,-70}},
           textColor={28,108,200},
           textString="N=%N"),
