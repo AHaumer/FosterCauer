@@ -25,11 +25,6 @@ equation
           {100,-100}}, color={0,0,255}));
   annotation (Icon(graphics={
         Rectangle(
-          extent={{-100,100},{100,-100}},
-          lineColor={28,108,200},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid),
-        Rectangle(
           extent={{0,60},{60,40}},
           lineColor={28,108,200},
           fillColor={255,255,255},
@@ -38,12 +33,16 @@ equation
         Line(points={{-76,-10},{-24,-10}}, color={28,108,200}),
         Line(points={{-50,10},{-50,50},{0,50}},  color={28,108,200}),
         Line(points={{-50,-10},{-50,-100}}, color={28,108,200}),
-        Line(points={{60,50},{100,50}}, color={28,108,200}),
+        Line(points={{60,50},{100,50},{100,90}},
+                                        color={28,108,200}),
         Text(
           extent={{-140,150},{140,120}},
           textColor={28,108,200},
           textString="%name"),
-        Line(points={{-50,50},{-100,50}}, color={28,108,200})}), Documentation(
+        Line(points={{-50,50},{-100,50},{-100,90}},
+                                          color={28,108,200}),
+        Line(points={{-90,-100},{90,-100}}, color={28,108,200})}),
+                                                                 Documentation(
         info="<html>
 <p>
 This is a single Cauer element with a series resistor and a capacitor at the input connected to the common.<p>

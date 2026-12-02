@@ -18,11 +18,6 @@ equation
     annotation (Line(points={{-20,-20},{-20,0},{0,0}}, color={191,0,0}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(
-          extent={{-100,100},{100,-100}},
-          lineColor={238,46,47},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid),
-        Rectangle(
           extent={{0,10},{60,-10}},
           lineColor={238,46,47},
           fillColor={255,255,255},

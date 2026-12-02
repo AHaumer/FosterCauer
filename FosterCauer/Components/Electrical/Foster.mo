@@ -26,11 +26,6 @@ equation
   connect(singleFoster[N].n2, n2)
     annotation (Line(points={{10,-10},{100,-10},{100,-100}}, color={0,0,255}));
   annotation (Icon(graphics={
-        Rectangle(
-          extent={{-100,100},{100,-100}},
-          lineColor={28,108,200},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid),
         Text(
           extent={{-140,150},{140,120}},
           textColor={28,108,200},
@@ -52,10 +47,18 @@ equation
           rotation=90),
         Line(points={{-30,60},{-40,60},{-40,0},{-10,0}}, color={28,108,200}),
         Line(points={{30,60},{40,60},{40,0},{10,0}}, color={28,108,200}),
-        Line(points={{-40,30},{-100,30}}, color={28,108,200},
+        Line(points={{-40,30},{-100,30},{-100,90}},
+                                          color={28,108,200},
           pattern=LinePattern.Dash),
-        Line(points={{100,30},{40,30}}, color={28,108,200},
-          pattern=LinePattern.Dash)}), Documentation(info="<html>
+        Line(points={{100,90},{100,30},{40,30}},
+                                        color={28,108,200},
+          pattern=LinePattern.Dash),
+        Text(
+          extent={{-80,-40},{80,-70}},
+          textColor={28,108,200},
+          textString="N=%N"),
+        Line(points={{-90,-100},{90,-100}}, color={28,108,200})}),
+                                       Documentation(info="<html>
 <p>
 This is a series connection of <code>N</code> <a href=\"modelica://FosterCauer.Components.Electrical.SingleFoster\">single Foster elements</a>.
 Initialization can be done by the parameter <code>vC0[N]</code> (capacitor voltages).

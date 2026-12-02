@@ -27,11 +27,6 @@ equation
                                                            color={0,0,255}));
   annotation (Icon(graphics={
         Rectangle(
-          extent={{-100,100},{100,-100}},
-          lineColor={28,108,200},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid),
-        Rectangle(
           extent={{0,60},{60,40}},
           lineColor={28,108,200},
           fillColor={255,255,255},
@@ -40,14 +35,27 @@ equation
         Line(points={{-76,-10},{-24,-10}}, color={28,108,200}),
         Line(points={{-50,10},{-50,50},{0,50}},  color={28,108,200}),
         Line(points={{-50,-10},{-50,-100}}, color={28,108,200}),
-        Line(points={{60,50},{100,50}}, color={28,108,200},
+        Line(points={{60,50},{100,50},{100,90}},
+                                        color={28,108,200},
           pattern=LinePattern.Dash),
         Text(
           extent={{-140,150},{140,120}},
           textColor={28,108,200},
           textString="%name"),
-        Line(points={{-50,50},{-100,50}}, color={28,108,200},
-          pattern=LinePattern.Dash)}), Documentation(info="<html>
+        Line(points={{-50,50},{-100,50},{-100,90}},
+                                          color={28,108,200},
+          pattern=LinePattern.Dash),
+        Text(
+          extent={{6,-100},{166,-130}},
+          textColor={28,108,200},
+          textString="N=%N"),
+        Line(points={{-4,-160},{176,-160}}, color={28,108,200}),
+        Text(
+          extent={{-40,-40},{100,-70}},
+          textColor={28,108,200},
+          textString="N=%N"),
+        Line(points={{-90,-100},{90,-100}}, color={28,108,200})}),
+                                       Documentation(info="<html>
 <p>
 This is a series connection of <code>N</code> <a href=\"modelica://FosterCauer.Components.Electrical.SingleCauer\">single Cauer elements</a>.
 Initialization can be done by the parameter <code>vC0[N]</code> (capacitor voltages).

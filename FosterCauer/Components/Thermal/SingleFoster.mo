@@ -20,34 +20,31 @@ equation
   connect(port_a, thermalResistor.port_a) annotation (Line(points={{-100,0},{-20,
           0},{-20,20},{-10,20}}, color={191,0,0}));
   annotation (Icon(graphics={
-        Rectangle(
-          extent={{-100,100},{100,-100}},
-          lineColor={238,46,47},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid),
         Text(
           extent={{-140,150},{140,120}},
           textColor={28,108,200},
           textString="%name"),
         Rectangle(
-          extent={{-30,70},{30,50}},
+          extent={{-30,40},{30,20}},
           lineColor={238,46,47},
           fillColor={255,255,255},
           fillPattern=FillPattern.Solid),
         Line(
           points={{-26,0},{26,0}},
           color={238,46,47},
-          origin={10,0},
+          origin={10,-30},
           rotation=90),
         Line(
           points={{-26,0},{26,0}},
           color={238,46,47},
-          origin={-10,0},
+          origin={-10,-30},
           rotation=90),
-        Line(points={{-30,60},{-40,60},{-40,0},{-10,0}}, color={238,46,47}),
-        Line(points={{30,60},{40,60},{40,0},{10,0}}, color={238,46,47}),
-        Line(points={{-40,30},{-100,30}}, color={238,46,47}),
-        Line(points={{100,30},{40,30}}, color={238,46,47})}),  Documentation(
+        Line(points={{-30,30},{-40,30},{-40,-30},{-10,-30}},
+                                                         color={238,46,47}),
+        Line(points={{30,30},{40,30},{40,-30},{10,-30}},
+                                                     color={238,46,47}),
+        Line(points={{-40,0},{-100,0}},   color={238,46,47}),
+        Line(points={{100,0},{40,0}},   color={238,46,47})}),  Documentation(
         info="<html>
 <p>
 This is a single Foster element with a series thermal resistor in parallel to a thermal capacitor.<p>

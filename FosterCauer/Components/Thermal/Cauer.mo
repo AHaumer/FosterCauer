@@ -24,11 +24,6 @@ equation
     annotation (Line(points={{10,0},{100,0}}, color={191,0,0}));
   annotation (Icon(coordinateSystem(preserveAspectRatio=false), graphics={
         Rectangle(
-          extent={{-100,100},{100,-100}},
-          lineColor={238,46,47},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid),
-        Rectangle(
           extent={{0,10},{60,-10}},
           lineColor={238,46,47},
           fillColor={255,255,255},
@@ -47,7 +42,11 @@ equation
         Text(
           extent={{-140,140},{140,110}},
           textColor={28,108,200},
-          textString="%name")}),                                 Diagram(
+          textString="%name"),
+        Text(
+          extent={{-80,-70},{80,-100}},
+          textColor={28,108,200},
+          textString="N=%N")}),                                  Diagram(
         coordinateSystem(preserveAspectRatio=false)),
     Documentation(info="<html>
 <p>

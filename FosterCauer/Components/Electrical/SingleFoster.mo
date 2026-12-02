@@ -20,11 +20,6 @@ equation
   connect(p1, capacitor.p) annotation (Line(points={{-100,100},{-100,60},{-20,60},
           {-20,40},{-10,40}}, color={0,0,255}));
   annotation (Icon(graphics={
-        Rectangle(
-          extent={{-100,100},{100,-100}},
-          lineColor={28,108,200},
-          fillColor={255,255,255},
-          fillPattern=FillPattern.Solid),
         Text(
           extent={{-140,150},{140,120}},
           textColor={28,108,200},
@@ -46,8 +41,12 @@ equation
           rotation=90),
         Line(points={{-30,60},{-40,60},{-40,0},{-10,0}}, color={28,108,200}),
         Line(points={{30,60},{40,60},{40,0},{10,0}}, color={28,108,200}),
-        Line(points={{-40,30},{-100,30}}, color={28,108,200}),
-        Line(points={{100,30},{40,30}}, color={28,108,200})}), Documentation(
+        Line(points={{-40,30},{-100,30},{-100,90}},
+                                          color={28,108,200}),
+        Line(points={{100,90},{100,30},{40,30}},
+                                        color={28,108,200}),
+        Line(points={{-90,-100},{90,-100}}, color={28,108,200})}),
+                                                               Documentation(
         info="<html>
 <p>
 This is a single Foster element with a series resistor in parallel to a capacitor.<p>
