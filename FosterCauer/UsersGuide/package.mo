@@ -37,10 +37,22 @@ based on a <strong>FICTIONAL</strong> <a href=\"modelica://FosterCauer.Component
 Note that a thermal capacitor dependent on derivative of temperature difference is not existent in reality!<br>
 The sum of the resistors is the same in both equivalent representations, but the single resistors are different.
 </p>
-<h4>Transformation Foster to Cauer parameters</h4>
+<h4>Transformation between Foster and Cauer parameters</h4>
 <p>
-In many programming languages like Python and Matlab, routines are available for calculating Cauer parameters from Foster parameters.
-In this library the Modelica function <a href=\"modelica://FosterCauer.Functions.fosterToCauer\">fosterToCauer</a> has been implemented with help of Google Gemini.
+In many programming languages like Python and Matlab, routines are available for transformation between Cauer and Foster parameters.
+In this library the Modelica functions <a href=\"modelica://FosterCauer.Functions.fosterToCauer\">fosterToCauer</a> 
+and <a href=\"modelica://FosterCauer.Functions.cauerToFoster\">cauerToFoster</a> have been implemented with help of Google Gemini.
+</p>
+<h4>Additional information</h4>
+<p>
+<strong>Ronald M. Foster</strong> (1896-1998) was an American engineer working on filter for telephone line. 
+1924 he published \"A Reactance Theorem\" and decribed how a how the frequency response of circuits 
+can be represented mathematically using RC elements connected in series.
+</p>
+<p>
+<strong>Wilhelm Cauer</strong> (1900-1945) was a German mathematician.
+Inspired by Foster's work, he developed the continued fraction equivalent circuits. 
+He is considered the founder of network synthesis.
 </p>
 </html>"));
 end UsersGuide;

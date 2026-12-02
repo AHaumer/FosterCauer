@@ -1,11 +1,13 @@
 within FosterCauer.Functions;
 function fosterToCauer
-  "Transforms Foster RC network parameters to Cauer RC network parameters"
+  "Transforms Foster I RC network parameters to Cauer RC network parameters"
   extends Modelica.Icons.Function;
-  input Real Rf[:] "Vector of Foster resistances [Ohm or K/W]";
-  input Real Cf[:] "Vector of Foster capacitances [C or J/K]";
-  output Real Rc[size(Rf, 1)] "Vector of Cauer series resistances [Ohm or K/W]";
-  output Real Cc[size(Rf, 1)] "Vector of Cauer shunt capacitances [C or J/K]";
+
+  input Real Rf[:] "Foster resistances [Ohm or K/W]";
+  input Real Cf[size(Rf, 1)] "Foster capacitances [C or J/K]";
+
+  output Real Rc[size(Rf, 1)] "Cauer series resistances [Ohm or K/W]";
+  output Real Cc[size(Rf, 1)] "Cauer shunt capacitances [C or J/K]";
 
 protected
   // Note: size(Rf, 1) is used directly instead of declaring a constant n
@@ -27,8 +29,6 @@ protected
     "Current active degree of the numerator polynomial";
 
 algorithm
-  assert(size(Rf, 1) == size(Cf, 1),
-    "Input vectors Rf and Cf must have the exact same length.");
   assert(size(Rf, 1) > 0,
     "Input vectors must contain at least one RC element.");
 
@@ -122,7 +122,8 @@ algorithm
 This function converts the parameters of a <b>Foster RC network</b> (series connection of parallel RC-blocks) into an equivalent <b>Cauer RC network</b> (ladder network) that exhibits the exact same driving-point impedance <i>Z(s)</i> at the input port.
 </p>
 <p>
-While the function uses thermal SI units (<code>K/W</code> and <code>J/K</code>) in its interface, the mathematical transformation is identical for electrical networks (<code>Ohm</code> and <code>F</code>) due to the electro-thermal analogy.
+The function uses Reals at the input, the mathematical transformation is the same for thermal parameters (<code>K/W</code> and <code>J/K</code>) 
+as for electrical networks (<code>Ohm</code> and <code>F</code>) due to the electro-thermal analogy.
 </p>
 
 <h4>Network Topology (Capacitors Before Resistors)</h4>
