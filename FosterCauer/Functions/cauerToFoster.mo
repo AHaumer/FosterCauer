@@ -4,10 +4,11 @@ function cauerToFoster
   extends Modelica.Icons.Function;
   import Modelica.Math.Matrices.eigenValues;
   import Modelica.Math.Vectors.sort;
+  import FosterCauer.Types.Sorting;
 
   input Real Rc[:] "Cauer resistances [Ohm or K/W]";
   input Real Cc[size(Rc, 1)] "Cauer shunt capacitances [F or J/K]";
-  input Boolean sortAscending = true "Sort Foster stages by ascending time constant tau = R*C";
+  input Sorting sorting = Sorting.None "Sort Foster stages by time constant tau = R*C";
 
   output Real Rf[size(Rc, 1)] "Foster I resistances [Ohm or K/W]";
   output Real Cf[size(Rc, 1)] "Foster I capacitances [F or J/K]";
@@ -64,8 +65,8 @@ algorithm
   end for;
 
   // 4. Optionally sort Foster stages by ascending time constant
-  if sortAscending and n > 1 then
-    (tau, idx) := sort(tau, ascending = true);
+  if sorting<>Sorting.None and n > 1 then
+    (tau, idx) := sort(tau, sorting==Sorting.Ascending);
     Rf := Rf[idx];
     Cf := Cf[idx];
   end if;

@@ -3,6 +3,11 @@ class ReleaseNotes "Release Notes"
   extends Modelica.Icons.ReleaseNotes;
   annotation (preferredView="info",Documentation(info="<html>
 
+<h5>Version 1.3.0, 2026-12-xx Anton Haumer</h5>
+<ul>
+  <li>Sorting of Cauer time constants</li>
+</ul>
+
 <h5>Version 1.2.0, 2026-12-02 Anton Haumer</h5>
 <ul>
   <li>Back-transformation cauer2Foster</li>
