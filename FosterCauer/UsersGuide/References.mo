@@ -6,6 +6,14 @@ class References "References"
 
 <table border=\"0\" cellspacing=\"0\" cellpadding=\"2\">
     <tr>
+      <td>[Cauer1926]</td>
+      <td>Wilhelm Cauer,
+        &quot;Die Verwirklichung von Wechselstromwiderst&auml;nden vorgeschriebener Frequenzabh&auml;ngigkeit&quot;,
+        Archiv f. Elektrotechnik 1926, Vol. 17, issue 4, pp. 355–388,
+        <a href=\"https://doi.org/10.1007/BF01662000\">DOI 10.1007/BF01662000</a></td>
+    </tr>
+
+    <tr>
       <td>[Lagonotte2022]</td>
       <td>Patrick Lagonotte, Fabien Soulier, Anthony Thomas, Serguei A. Martemianov,
         &quot;The Differences Between Equivalent Foster and CauerCircuits and Factorised Impedance&quot;,
