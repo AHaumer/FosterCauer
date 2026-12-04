@@ -14,6 +14,14 @@ class References "References"
     </tr>
 
     <tr>
+      <td>[Foster1924]</td>
+      <td>Ronald M. Foster,
+        &quot;A Reactance Theorem&quot;,
+        Bell System Technical Journal 1924, Vol. 3, issue 2, pp. 259-267,
+        <a href=\"https://doi.org/10.1002/j.1538-7305.1924.tb01358.x\">DOI 10.1002/j.1538-7305.1924.tb01358.x</a></td>
+    </tr>
+
+    <tr>
       <td>[Lagonotte2022]</td>
       <td>Patrick Lagonotte, Fabien Soulier, Anthony Thomas, Serguei A. Martemianov,
         &quot;The Differences Between Equivalent Foster and CauerCircuits and Factorised Impedance&quot;,
