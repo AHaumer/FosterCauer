@@ -35,7 +35,13 @@ Therefore, only Cauer models can be implemented in the thermal domain.<br>
 For comparison, there is a <strong>FICTIONAL</strong> <a href=\"modelica://FosterCauer.Components.Thermal.Foster\">Foster model</a>, 
 based on a <strong>FICTIONAL</strong> <a href=\"modelica://FosterCauer.Components.ThermalCapacitor\">thermal capacitor</a>
 Note that a thermal capacitor dependent on derivative of temperature difference is not existent in reality!<br>
-The sum of the resistors is the same in both equivalent representations, but the single resistors are different.
+The sum of the resistors is the same in both equivalent representations, but the single resistors are different.<br>
+The ohmic losses in equivalent Foster and Cauer circuits are equal, but the energy stored in the capacitors is different.
+</p>
+<h4>Caution</h4>
+<p>
+Since in the Cauer ciruit a capacitor is located at the input, it is not possible to connect an ideal voltage source there. 
+Instead, a voltage source with inner resistance or a current source has to be used.
 </p>
 <h4>Transformation between Foster and Cauer parameters</h4>
 <p>

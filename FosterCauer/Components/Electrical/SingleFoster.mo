@@ -4,6 +4,7 @@ model SingleFoster "Single Foster element"
   parameter SI.Resistance Rf "Foster resistance";
   parameter SI.Capacitance Cf "Foster capacitance";
   output SI.Voltage vC(start=0, fixed=true)=capacitor.v "Capacitor voltage";
+  output SI.Power pLoss=resistor.LossPower "Loss power";
   Modelica.Electrical.Analog.Basic.Resistor resistor(R=Rf)
     annotation (Placement(transformation(extent={{-10,70},{10,90}})));
   Modelica.Electrical.Analog.Basic.Capacitor capacitor(C=Cf)

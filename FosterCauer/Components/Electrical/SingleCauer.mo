@@ -4,6 +4,7 @@ model SingleCauer "Single Cauer element"
   parameter SI.Resistance Rc "Cauer resistance";
   parameter SI.Capacitance Cc "Cauer capacitance";
   output SI.Voltage vC(start=0, fixed=true)=capacitor.v "Capacitor voltage";
+  output SI.Power pLoss=resistor.LossPower "Loss power";
   Modelica.Electrical.Analog.Basic.Resistor resistor(R=Rc)
     annotation (Placement(transformation(extent={{0,20},{20,40}})));
   Modelica.Electrical.Analog.Basic.Capacitor capacitor(C=Cc)

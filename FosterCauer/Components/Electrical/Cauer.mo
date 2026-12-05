@@ -9,6 +9,7 @@ model Cauer "Series connected single Cauer elements"
     annotation(Dialog(group="Initialization"));
   parameter Boolean fixed[N]=fill(true, N)
     annotation(Dialog(group="Initialization"));
+  output SI.Power pLoss=sum(singleCauer.pLoss) "Total loss power";
   SingleCauer singleCauer[N](Rc=Rc, Cc=Cc, vC(start=vC0, fixed=fixed))
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation

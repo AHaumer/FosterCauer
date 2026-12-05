@@ -28,63 +28,81 @@ model Electrical
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
-        origin={-30,30})));
+        origin={-50,30})));
   Modelica.Electrical.Analog.Sources.ConstantVoltage constantVoltageF(V=V)
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
-        origin={30,30})));
+        origin={50,30})));
   Modelica.Electrical.Analog.Basic.Ground groundF
-    annotation (Placement(transformation(extent={{10,0},{30,20}})));
+    annotation (Placement(transformation(extent={{20,0},{40,20}})));
   Modelica.Electrical.Analog.Sources.ConstantCurrent constantCurrentC(I=I)
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=90,
-        origin={-30,-30})));
+        origin={-50,-30})));
   Modelica.Electrical.Analog.Sources.ConstantVoltage constantVoltageC(V=V)
     annotation (Placement(transformation(
         extent={{-10,-10},{10,10}},
         rotation=270,
-        origin={30,-30})));
+        origin={50,-30})));
   Modelica.Electrical.Analog.Basic.Ground groundC
-    annotation (Placement(transformation(extent={{10,-60},{30,-40}})));
-  Modelica.Electrical.Analog.Sensors.PotentialSensor potentialSensorF
-    annotation (Placement(transformation(
-        extent={{-10,-10},{10,10}},
-        rotation=90,
-        origin={-20,50})));
-  Modelica.Electrical.Analog.Sensors.PotentialSensor potentialSensorC
-    annotation (Placement(transformation(
-        extent={{-10,-10},{10,10}},
-        rotation=90,
-        origin={-20,-10})));
+    annotation (Placement(transformation(extent={{20,-60},{40,-40}})));
+  Modelica.Electrical.Analog.Sensors.MultiSensor multiSensorF1
+    annotation (Placement(transformation(extent={{-40,30},{-20,50}})));
+  Modelica.Electrical.Analog.Sensors.MultiSensor multiSensorF2
+    annotation (Placement(transformation(extent={{20,30},{40,50}})));
+  Modelica.Electrical.Analog.Sensors.MultiSensor multiSensorC1
+    annotation (Placement(transformation(extent={{-40,-30},{-20,-10}})));
+  Modelica.Electrical.Analog.Sensors.MultiSensor multiSensorC2
+    annotation (Placement(transformation(extent={{20,-30},{40,-10}})));
 initial equation
   (Rc, Cc)=fosterToCauer(Rf, Cf);
 equation
-  connect(constantCurrentF.n, foster.p1)
-    annotation (Line(points={{-30,40},{-10,40}}, color={0,0,255}));
   connect(constantCurrentF.p, foster.n1)
-    annotation (Line(points={{-30,20},{-10,20}}, color={0,0,255}));
+    annotation (Line(points={{-50,20},{-10,20}}, color={0,0,255}));
   connect(foster.n2, constantVoltageF.n)
-    annotation (Line(points={{10,20},{30,20}}, color={0,0,255}));
-  connect(foster.p2, constantVoltageF.p)
-    annotation (Line(points={{10,40},{30,40}}, color={0,0,255}));
+    annotation (Line(points={{10,20},{50,20}}, color={0,0,255}));
   connect(foster.n2, groundF.p)
-    annotation (Line(points={{10,20},{20,20}}, color={0,0,255}));
+    annotation (Line(points={{10,20},{30,20}}, color={0,0,255}));
   connect(constantCurrentC.p, cauer.n1)
-    annotation (Line(points={{-30,-40},{-10,-40}}, color={0,0,255}));
-  connect(constantCurrentC.n, cauer.p1)
-    annotation (Line(points={{-30,-20},{-10,-20}}, color={0,0,255}));
-  connect(cauer.p2, constantVoltageC.p)
-    annotation (Line(points={{10,-20},{30,-20}}, color={0,0,255}));
+    annotation (Line(points={{-50,-40},{-10,-40}}, color={0,0,255}));
   connect(cauer.n2, constantVoltageC.n)
-    annotation (Line(points={{10,-40},{30,-40}}, color={0,0,255}));
+    annotation (Line(points={{10,-40},{50,-40}}, color={0,0,255}));
   connect(cauer.n2, groundC.p)
-    annotation (Line(points={{10,-40},{20,-40}}, color={0,0,255}));
-  connect(constantCurrentF.n, potentialSensorF.p)
-    annotation (Line(points={{-30,40},{-20,40}}, color={0,0,255}));
-  connect(constantCurrentC.n, potentialSensorC.p)
-    annotation (Line(points={{-30,-20},{-20,-20}}, color={0,0,255}));
+    annotation (Line(points={{10,-40},{30,-40}}, color={0,0,255}));
+  connect(constantCurrentF.n, multiSensorF1.pc)
+    annotation (Line(points={{-50,40},{-40,40}}, color={0,0,255}));
+  connect(multiSensorF1.pc, multiSensorF1.pv)
+    annotation (Line(points={{-40,40},{-40,50},{-30,50}}, color={0,0,255}));
+  connect(multiSensorF1.nc, foster.p1)
+    annotation (Line(points={{-20,40},{-10,40}}, color={0,0,255}));
+  connect(multiSensorF1.nv, foster.n1)
+    annotation (Line(points={{-30,30},{-30,20},{-10,20}}, color={0,0,255}));
+  connect(foster.p2, multiSensorF2.pc)
+    annotation (Line(points={{10,40},{20,40}}, color={0,0,255}));
+  connect(multiSensorF2.nc, constantVoltageF.p)
+    annotation (Line(points={{40,40},{50,40}}, color={0,0,255}));
+  connect(multiSensorF2.pc, multiSensorF2.pv)
+    annotation (Line(points={{20,40},{20,50},{30,50}}, color={0,0,255}));
+  connect(multiSensorF2.nv, groundF.p)
+    annotation (Line(points={{30,30},{30,20}}, color={0,0,255}));
+  connect(cauer.p2, multiSensorC2.pc)
+    annotation (Line(points={{10,-20},{20,-20}}, color={0,0,255}));
+  connect(multiSensorC2.nc, constantVoltageC.p)
+    annotation (Line(points={{40,-20},{50,-20}}, color={0,0,255}));
+  connect(multiSensorC2.nv, groundC.p)
+    annotation (Line(points={{30,-30},{30,-40}}, color={0,0,255}));
+  connect(constantCurrentC.n, multiSensorC1.pc)
+    annotation (Line(points={{-50,-20},{-40,-20}}, color={0,0,255}));
+  connect(multiSensorC1.nc, cauer.p1)
+    annotation (Line(points={{-20,-20},{-10,-20}}, color={0,0,255}));
+  connect(multiSensorC1.pc, multiSensorC1.pv)
+    annotation (Line(points={{-40,-20},{-40,-10},{-30,-10}}, color={0,0,255}));
+  connect(multiSensorC1.nv, cauer.n1)
+    annotation (Line(points={{-30,-30},{-30,-40},{-10,-40}}, color={0,0,255}));
+  connect(multiSensorC2.pc, multiSensorC2.pv)
+    annotation (Line(points={{20,-20},{20,-10},{30,-10}}, color={0,0,255}));
   annotation (experiment(StopTime=60, Interval=0.01, Tolerance=1e-06),
       Documentation(info="<html>
 <p>

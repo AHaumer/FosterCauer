@@ -9,6 +9,7 @@ model Foster "Series connected single Foster elements"
     annotation(Dialog(group="Initialization"));
   parameter Boolean fixed[N]=fill(true, N)
     annotation(Dialog(group="Initialization"));
+  output SI.Power pLoss=sum(singleFoster.pLoss) "Total loss power";
   SingleFoster singleFoster[N](Rf=Rf, Cf=Cf, vC(start=vC0, fixed=fixed))
     annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
 equation
