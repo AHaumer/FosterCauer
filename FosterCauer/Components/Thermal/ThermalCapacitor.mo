@@ -1,4 +1,4 @@
-within FosterCauer.Components;
+within FosterCauer.Components.Thermal;
 model ThermalCapacitor "FICTIONAL thermal capacitor"
   extends Modelica.Thermal.HeatTransfer.Interfaces.Element1D(dT(start=0));
   parameter SI.HeatCapacity C "FICTIONAL thermal capacitance";

@@ -6,6 +6,7 @@ class ReleaseNotes "Release Notes"
 <h5>Version 1.4.0, 2026-12-06 Anton Haumer</h5>
 <ul>
   <li>Signal-oriented Foster-block</li>
+  <li>Block TemperatureDependency</li>
 </ul>
 
 <h5>Version 1.3.0, 2026-12-05 Anton Haumer</h5>

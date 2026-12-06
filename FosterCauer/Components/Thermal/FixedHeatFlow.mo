@@ -1,4 +1,4 @@
-within FosterCauer.Components;
+within FosterCauer.Components.Thermal;
 model FixedHeatFlow "Fixed heat flow boundary condition"
   parameter SI.HeatFlowRate Q_flow
     "Fixed heat flow rate at port";

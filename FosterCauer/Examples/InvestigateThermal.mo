@@ -25,7 +25,7 @@ model InvestigateThermal
     "Cauer-Capacitances [F or J/K]";
   output SI.Temperature T[N]=cauer.T
     "Temperatures of heat capacitors";
-  Components.FixedHeatFlow fixedHeatFlow(
+  Components.Thermal.FixedHeatFlow fixedHeatFlow(
     Q_flow=Pact,
     T_ref=Tref,
     alpha=alpha,

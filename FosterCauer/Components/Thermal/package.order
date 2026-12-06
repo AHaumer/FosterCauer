@@ -2,3 +2,6 @@ Foster
 SingleFoster
 Cauer
 SingleCauer
+ThermalCapacitor
+FixedHeatFlow
+PrescribedHeatFlow

@@ -17,11 +17,10 @@ model Thermal
     "Cauer-Resistances [Ohm or K/W]";
   parameter SI.HeatCapacity Cc[N](each fixed=false)
     "Cauer-Capacitances [F or J/K]";
-  Modelica.Thermal.HeatTransfer.Sources.PrescribedHeatFlow
-                                                      prescribedHeatFlow1
+  Components.Thermal.PrescribedHeatFlow prescribedHeatFlowC
     annotation (Placement(transformation(extent={{-50,-70},{-30,-50}})));
   Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature
-                                                         prescribedTemperature1
+                                                         prescribedTemperatureC
     annotation (Placement(transformation(extent={{50,-70},{30,-50}})));
   Modelica.Thermal.HeatTransfer.Celsius.TemperatureSensor temperatureSensorC
     annotation (Placement(transformation(
@@ -34,11 +33,9 @@ model Thermal
     Cc=Cc,
     T0=fill(T, N))
     annotation (Placement(transformation(extent={{-10,-70},{10,-50}})));
-  Modelica.Thermal.HeatTransfer.Sources.PrescribedHeatFlow
-                                                      prescribedHeatFlow
+  Components.Thermal.PrescribedHeatFlow prescribedHeatFlowF
     annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
-  Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature
-                                                         prescribedTemperature
+  Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature prescribedTemperatureF
     annotation (Placement(transformation(extent={{50,-10},{30,10}})));
   Modelica.Thermal.HeatTransfer.Celsius.TemperatureSensor temperatureSensorF
     annotation (Placement(transformation(
@@ -60,37 +57,43 @@ model Thermal
     annotation (Placement(transformation(extent={{90,-10},{70,10}})));
   Modelica.Blocks.Sources.Step lossPower(height=P)
     annotation (Placement(transformation(extent={{-90,-10},{-70,10}})));
+  Components.Blocks.TemperatureDependency temperatureDependency
+    annotation (Placement(transformation(extent={{-50,70},{-30,50}})));
 initial equation
   (Rc, Cc)=fosterToCauer(Rf, Cf);
 equation
-  connect(prescribedHeatFlow1.port, cauer.port_a)
+  connect(prescribedHeatFlowC.port, cauer.port_a)
     annotation (Line(points={{-30,-60},{-10,-60}},
                                                color={191,0,0}));
-  connect(cauer.port_b, prescribedTemperature1.port)
+  connect(cauer.port_b,prescribedTemperatureC .port)
     annotation (Line(points={{10,-60},{30,-60}},
                                              color={191,0,0}));
   connect(temperatureSensorC.port, cauer.port_a)
     annotation (Line(points={{-20,-50},{-20,-60},{-10,-60}}, color={191,0,0}));
-  connect(prescribedHeatFlow.port, foster.port_a)
-    annotation (Line(points={{-30,0},{-10,0}},   color={191,0,0}));
-  connect(foster.port_b, prescribedTemperature.port)
-    annotation (Line(points={{10,0},{30,0}},   color={191,0,0}));
+  connect(prescribedHeatFlowF.port, foster.port_a)
+    annotation (Line(points={{-30,0},{-10,0}}, color={191,0,0}));
+  connect(foster.port_b, prescribedTemperatureF.port)
+    annotation (Line(points={{10,0},{30,0}}, color={191,0,0}));
   connect(temperatureSensorF.port, foster.port_a)
     annotation (Line(points={{-20,10},{-20,0},{-10,0}},   color={191,0,0}));
-  connect(ambient.y, prescribedTemperature.T)
-    annotation (Line(points={{69,0},{52,0}},                 color={0,0,127}));
-  connect(ambient.y, prescribedTemperature1.T)
+  connect(ambient.y, prescribedTemperatureF.T)
+    annotation (Line(points={{69,0},{52,0}}, color={0,0,127}));
+  connect(ambient.y,prescribedTemperatureC .T)
     annotation (Line(points={{69,0},{60,0},{60,-60},{52,-60}},
                                              color={0,0,127}));
-  connect(lossPower.y, prescribedHeatFlow1.Q_flow)
+  connect(lossPower.y,prescribedHeatFlowC .Q_flow)
     annotation (Line(points={{-69,0},{-60,0},{-60,-60},{-50,-60}},
                                                color={0,0,127}));
-  connect(lossPower.y, prescribedHeatFlow.Q_flow) annotation (Line(points={{-69,0},
-          {-50,0}},                      color={0,0,127}));
+  connect(lossPower.y, prescribedHeatFlowF.Q_flow)
+    annotation (Line(points={{-69,0},{-50,0}}, color={0,0,127}));
   connect(ambient.y, fosterBlock.ambient) annotation (Line(points={{69,0},{60,0},
           {60,40},{0,40},{0,48}}, color={0,0,127}));
-  connect(lossPower.y, fosterBlock.u) annotation (Line(points={{-69,0},{-60,0},
-          {-60,60},{-12,60}}, color={0,0,127}));
+  connect(lossPower.y, temperatureDependency.u) annotation (Line(points={{-69,0},
+          {-60,0},{-60,60},{-52,60}}, color={0,0,127}));
+  connect(temperatureDependency.y, fosterBlock.u)
+    annotation (Line(points={{-29,60},{-12,60}}, color={0,0,127}));
+  connect(fosterBlock.y, temperatureDependency.T) annotation (Line(points={{11,
+          60},{20,60},{20,80},{-40,80},{-40,72}}, color={0,0,127}));
   annotation (experiment(StartTime = 0, StopTime = 60, Interval = 0.01, Tolerance = 1e-06),
     Icon(coordinateSystem(preserveAspectRatio=false)),
     Diagram(coordinateSystem(preserveAspectRatio=false)),

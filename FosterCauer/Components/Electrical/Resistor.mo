@@ -1,4 +1,4 @@
-within FosterCauer.Components;
+within FosterCauer.Components.Electrical;
 model Resistor "Ideal linear electrical resistor"
   parameter SI.Resistance R(start=1)
     "Resistance at temperature T_ref";

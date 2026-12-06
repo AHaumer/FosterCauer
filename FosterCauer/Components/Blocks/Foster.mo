@@ -17,8 +17,8 @@ block Foster "Foster transfer function"
   parameter Boolean fixed[N]=fill(true, N)
     annotation(Dialog(group="Initialization"));
   Modelica.Blocks.Interfaces.RealInput ambient(unit="K", displayUnit="degC")
-    if not useConstantAmbient
-    "Connector of Real input signal" annotation (Placement(transformation(
+    if not useConstantAmbient "Connector of Real input signal"
+                                     annotation (Placement(transformation(
         extent={{-20,-20},{20,20}},
         origin={0,-120},
         rotation=90)));
