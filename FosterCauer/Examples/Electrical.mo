@@ -8,8 +8,8 @@ model Electrical
   parameter SI.Resistance R=dV/I "Total resistance";
   parameter Integer N(final min=2)=2 "Number of Foster/Cauer elements";
   parameter SI.Resistance Rf[N]={0.8, 0.2}*R "Foster-Resistances [Ohm or K/W]";
-  parameter SI.Time Tau[N]={0.1, 10.} "Time constants";
-  parameter SI.Capacitance Cf[N]=Tau./Rf "Foster-Capacitances [F or J/K]";
+  parameter SI.Time Tf[N]={0.1, 10.} "Time constants";
+  parameter SI.Capacitance Cf[N]=Tf./Rf "Foster-Capacitances [F or J/K]";
   parameter SI.Resistance Rc[N](each fixed=false)
     "Cauer-Resistances [Ohm or K/W]";
   parameter SI.Capacitance Cc[N](each fixed=false)

@@ -9,58 +9,88 @@ model Thermal
   parameter Integer N(final min=2)=2 "Number of Foster/Cauer elements";
   parameter SI.ThermalResistance Rf[N]={0.8, 0.2}*R
     "Foster-Resistances [Ohm or K/W]";
-  parameter SI.Time Tau[N]={0.1, 10.}
+  parameter SI.Time Tf[N]={0.1, 10.}
     "Time constants";
-  parameter SI.HeatCapacity Cf[N]=Tau./Rf
+  parameter SI.HeatCapacity Cf[N]=Tf./Rf
     "Foster-Capacitances [F or J/K]";
   parameter SI.ThermalResistance Rc[N](each fixed=false)
     "Cauer-Resistances [Ohm or K/W]";
   parameter SI.HeatCapacity Cc[N](each fixed=false)
     "Cauer-Capacitances [F or J/K]";
-  Modelica.Thermal.HeatTransfer.Sources.FixedHeatFlow fixedHeatFlowC(Q_flow=P)
-    annotation (Placement(transformation(extent={{-50,-40},{-30,-20}})));
-  Modelica.Thermal.HeatTransfer.Sources.FixedTemperature fixedTemperatureC(T=T)
-    annotation (Placement(transformation(extent={{50,-40},{30,-20}})));
+  Modelica.Thermal.HeatTransfer.Sources.PrescribedHeatFlow
+                                                      prescribedHeatFlow1
+    annotation (Placement(transformation(extent={{-50,-70},{-30,-50}})));
+  Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature
+                                                         prescribedTemperature1
+    annotation (Placement(transformation(extent={{50,-70},{30,-50}})));
   Modelica.Thermal.HeatTransfer.Celsius.TemperatureSensor temperatureSensorC
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=270,
-        origin={-20,-10})));
+        origin={-20,-40})));
   Components.Thermal.Cauer cauer(
     N=N,
     Rc=Rc,
     Cc=Cc,
     T0=fill(T, N))
-    annotation (Placement(transformation(extent={{-10,-40},{10,-20}})));
-  Modelica.Thermal.HeatTransfer.Sources.FixedHeatFlow fixedHeatFlowF(Q_flow=P)
-    annotation (Placement(transformation(extent={{-50,20},{-30,40}})));
-  Modelica.Thermal.HeatTransfer.Sources.FixedTemperature fixedTemperatureF(T=T)
-    annotation (Placement(transformation(extent={{50,20},{30,40}})));
+    annotation (Placement(transformation(extent={{-10,-70},{10,-50}})));
+  Modelica.Thermal.HeatTransfer.Sources.PrescribedHeatFlow
+                                                      prescribedHeatFlow
+    annotation (Placement(transformation(extent={{-50,-10},{-30,10}})));
+  Modelica.Thermal.HeatTransfer.Sources.PrescribedTemperature
+                                                         prescribedTemperature
+    annotation (Placement(transformation(extent={{50,-10},{30,10}})));
   Modelica.Thermal.HeatTransfer.Celsius.TemperatureSensor temperatureSensorF
     annotation (Placement(transformation(
         extent={{10,-10},{-10,10}},
         rotation=270,
-        origin={-20,50})));
+        origin={-20,20})));
   Components.Thermal.Foster foster(
     N=N,
     Rf=Rf,
     Cf=Cf)
-    annotation (Placement(transformation(extent={{-10,20},{10,40}})));
+    annotation (Placement(transformation(extent={{-10,-10},{10,10}})));
+  Components.Blocks.Foster fosterBlock(
+    N=N,
+    Rf=Rf,
+    Cf=Cf,
+    useConstantAmbient=false)
+    annotation (Placement(transformation(extent={{-10,50},{10,70}})));
+  Modelica.Blocks.Sources.Constant ambient(k=T)
+    annotation (Placement(transformation(extent={{90,-10},{70,10}})));
+  Modelica.Blocks.Sources.Step lossPower(height=P)
+    annotation (Placement(transformation(extent={{-90,-10},{-70,10}})));
 initial equation
   (Rc, Cc)=fosterToCauer(Rf, Cf);
 equation
-  connect(fixedHeatFlowC.port, cauer.port_a)
-    annotation (Line(points={{-30,-30},{-10,-30}}, color={191,0,0}));
-  connect(cauer.port_b, fixedTemperatureC.port)
-    annotation (Line(points={{10,-30},{30,-30}}, color={191,0,0}));
+  connect(prescribedHeatFlow1.port, cauer.port_a)
+    annotation (Line(points={{-30,-60},{-10,-60}},
+                                               color={191,0,0}));
+  connect(cauer.port_b, prescribedTemperature1.port)
+    annotation (Line(points={{10,-60},{30,-60}},
+                                             color={191,0,0}));
   connect(temperatureSensorC.port, cauer.port_a)
-    annotation (Line(points={{-20,-20},{-20,-30},{-10,-30}}, color={191,0,0}));
-  connect(fixedHeatFlowF.port, foster.port_a)
-    annotation (Line(points={{-30,30},{-10,30}}, color={191,0,0}));
-  connect(foster.port_b, fixedTemperatureF.port)
-    annotation (Line(points={{10,30},{30,30}}, color={191,0,0}));
+    annotation (Line(points={{-20,-50},{-20,-60},{-10,-60}}, color={191,0,0}));
+  connect(prescribedHeatFlow.port, foster.port_a)
+    annotation (Line(points={{-30,0},{-10,0}},   color={191,0,0}));
+  connect(foster.port_b, prescribedTemperature.port)
+    annotation (Line(points={{10,0},{30,0}},   color={191,0,0}));
   connect(temperatureSensorF.port, foster.port_a)
-    annotation (Line(points={{-20,40},{-20,30},{-10,30}}, color={191,0,0}));
+    annotation (Line(points={{-20,10},{-20,0},{-10,0}},   color={191,0,0}));
+  connect(ambient.y, prescribedTemperature.T)
+    annotation (Line(points={{69,0},{52,0}},                 color={0,0,127}));
+  connect(ambient.y, prescribedTemperature1.T)
+    annotation (Line(points={{69,0},{60,0},{60,-60},{52,-60}},
+                                             color={0,0,127}));
+  connect(lossPower.y, prescribedHeatFlow1.Q_flow)
+    annotation (Line(points={{-69,0},{-60,0},{-60,-60},{-50,-60}},
+                                               color={0,0,127}));
+  connect(lossPower.y, prescribedHeatFlow.Q_flow) annotation (Line(points={{-69,0},
+          {-50,0}},                      color={0,0,127}));
+  connect(ambient.y, fosterBlock.ambient) annotation (Line(points={{69,0},{60,0},
+          {60,40},{0,40},{0,48}}, color={0,0,127}));
+  connect(lossPower.y, fosterBlock.u) annotation (Line(points={{-69,0},{-60,0},
+          {-60,60},{-12,60}}, color={0,0,127}));
   annotation (experiment(StartTime = 0, StopTime = 60, Interval = 0.01, Tolerance = 1e-06),
     Icon(coordinateSystem(preserveAspectRatio=false)),
     Diagram(coordinateSystem(preserveAspectRatio=false)),

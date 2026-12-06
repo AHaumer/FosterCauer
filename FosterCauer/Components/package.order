@@ -1,5 +1,6 @@
 Electrical
 Thermal
+Blocks
 FixedHeatFlow
 Resistor
 ThermalCapacitor
